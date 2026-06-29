@@ -1,0 +1,175 @@
+# HEXA OS Configuration
+# ========================
+
+[system]
+name = "HEXA OS"
+version = "1.0.0"
+build = "2026.06.27"
+log_level = "INFO"
+data_dir = "~/.HEXA"
+plugins_dir = "./Plugins"
+models_dir = "./Models"
+database_path = "./Database/HEXA.db"
+vector_db_path = "./Database/vectors"
+
+[ai]
+default_model = "llama3.1"
+fallback_model = "phi3"
+embedding_model = "all-MiniLM-L6-v2"
+max_context_length = 8192
+temperature = 0.7
+top_p = 0.9
+gpu_enabled = true
+quantization = "4bit"
+
+[voice]
+wake_word = "HEXA"
+wake_word_sensitivity = 0.5
+stt_engine = "faster-whisper"
+tts_engine = "piper"
+tts_voice = "en_US-lessac-medium"
+sample_rate = 16000
+chunk_size = 1024
+vad_threshold = 0.5
+silence_timeout_ms = 1500
+
+[vision]
+screenshot_interval_ms = 2000
+ocr_engine = "paddleocr"
+yolo_model = "yolov8n"
+enable_face_detection = false
+enable_gesture_recognition = false
+
+[automation]
+clipboard_monitor = true
+clipboard_interval_ms = 500
+max_concurrent_tasks = 10
+task_timeout_seconds = 300
+safe_mode = true
+
+[memory]
+conversation_limit = 100
+long_term_enabled = true
+embedding_enabled = true
+memory_cleanup_days = 90
+max_memories_per_category = 10000
+
+[security]
+encryption_enabled = true
+audit_logging = true
+permission_system = true
+plugin_sandbox = true
+max_plugin_permissions = 10
+voice_auth_enabled = false
+emergency_shutdown_key = "ctrl+alt+shift+q"
+
+[monitoring]
+cpu_alert_threshold = 85
+ram_alert_threshold = 80
+disk_alert_threshold = 90
+battery_alert_threshold = 20
+temperature_alert_threshold = 80
+monitoring_interval_seconds = 5
+
+[scheduler]
+max_concurrent_jobs = 50
+job_timeout_seconds = 600
+
+[developer]
+detect_ides = true
+auto_open_terminal = true
+auto_explain_errors = true
+git_integration = true
+docker_integration = true
+
+[notifications]
+desktop_notifications = true
+sound_notifications = false
+notification_timeout_seconds = 5
+max_notifications = 50
+
+[api]
+server_host = "127.0.0.1"
+server_port = 8420
+api_key_enabled = false
+
+[network]
+online_mode = true
+fallback_to_offline = true
+request_timeout_seconds = 30
+max_retries = 3
+
+[llm]
+provider = "ollama"  # ollama, openai, anthropic
+ollama_url = "http://localhost:11434"
+openai_api_key = ""
+default_model = "llama3.1"
+embedding_model = "nomic-embed-text"
+timeout_seconds = 30
+max_retries = 3
+
+[terminal]
+default_shell = "powershell"
+timeout_seconds = 30
+max_history = 500
+safe_mode = true
+
+[clipboard]
+max_history = 100
+auto_detect_type = true
+sync_file = "~/.HEXA/clipboard.json"
+
+[calculator]
+max_history = 100
+allow_eval = true
+
+[screenshot]
+save_dir = "~/.HEXA/screenshots"
+auto_ocr = false
+max_history = 50
+
+[system_cleaner]
+max_age_days_temp = 7
+max_age_days_logs = 30
+clean_recycle_bin = true
+
+[email]
+provider = "none"  # gmail, outlook, none
+max_results = 20
+
+[calendar]
+provider = "none"  # google, outlook, none
+default_days_ahead = 7
+
+[notes]
+save_dir = "~/.HEXA/notes"
+max_notes = 1000
+
+[pomodoro]
+work_minutes = 25
+short_break_minutes = 5
+long_break_minutes = 15
+sessions_before_long_break = 4
+
+[benchmark]
+test_size_mb = 50
+timeout_seconds = 120
+
+[translation]
+provider = "google_free"  # google_free, deepl, openai
+fallback_message = "Translation requires API key"
+
+[document_parser]
+max_file_size_mb = 100
+supported_formats = [".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".txt", ".md", ".json", ".xml", ".html"]
+
+[vault]
+encryption_method = "xor"  # xor, aes (future)
+auto_lock_seconds = 300
+max_entries = 1000
+
+[finance]
+default_currency = "usd"
+watchlist = ["AAPL", "GOOGL", "MSFT", "BTC", "ETH"]
+expense_tracking = true
+
